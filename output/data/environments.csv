@@ -1,0 +1,5 @@
+environment,description,hosting_model,servers
+EHR_APPS,EHR published-apps farm,on-prem,12
+VDI,Pooled VDI desktops,on-prem,15
+PUB_APPS,General published-apps farm,on-prem,6
+VENDOR_EHR,"Vendor-hosted EHR (pilot, not live)",vendor-hosted,0

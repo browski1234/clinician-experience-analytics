@@ -1,0 +1,115 @@
+{
+  "written_for": {"week_start": "2026-11-02", "comparison": "4-week baseline"},
+  "author": "Written by Claude (AI) from the computed numbers, as a proof of concept. Not yet reviewed by a person.",
+  "markup_note": "Every number is written as [[text shown|fact_key]] or [[text shown|fact_key|claimed value]]. build_site.py checks each one against the computed facts and stops if any is wrong. A claimed value starting with ~ allows 10% rounding.",
+  "audiences": [
+    {
+      "id": "cnio",
+      "label": "CNO / CNIO",
+      "title": "Sign-in delays this week: what nursing leaders need to know",
+      "sections": [
+        {"p": ["A typical clinician waited [[about 34 seconds|median_now]] to sign in this week. Our goal is [[30|target]], and only [[about a third|within_now|~33]] of sign-ins made it. Across all clinicians that adds up to [[about 72 hours|hours_now]] of lost time a week: the equivalent of [[roughly two full-time nurses|fte_now|~2]] doing nothing but waiting."]},
+        {"h": "The biggest problem is slow, not sudden",
+         "p": ["Sign-in profiles (the settings that load when someone logs in) have been growing a little every week for six months, adding [[about 3.4 seconds|drift_total]] to every sign-in since May. No single week looked alarming, which is why it went unnoticed, but it now costs [[about 34 hours a week|drift_hours]]. Desktop engineering plans to set size limits and clean profiles up by [[31 December|drift_due]]."]},
+        {"h": "What happened this week",
+         "ul": [
+           "On Friday morning the EHR vendor's own system slowed down for about [[90 minutes|incident_minutes]], affecting [[249 clinicians|incident_users]]. Signing in was normal; the delay was inside the EHR. Our Citrix monitoring alone would have missed it. It has been escalated to the vendor.",
+           "Clinicians moved to the new Windows 11 desktops now take [[about 6 seconds|win11_delta]] longer to sign in, though screens respond a little better once they are in. Clinicians who stayed on Windows 10 saw no change. A fix is due [[18 November|win11_due]]."
+         ]},
+        {"h": "Who is struggling",
+         "p": ["[[26 clinicians|struggling]] wait much longer than their peers: their typical sign-in is over [[50 seconds|poor_logon]], or their experience score is poor. Many have probably stopped reporting it. The Clinicians page has a short, plain-English note for each one that a unit leader or informaticist can use to start a conversation."]},
+        {"h": "What is working",
+         "p": ["Westfield Outpatient's network upgrade in August cut its typical sign-in from [[35.0|westfield_before]] to [[31.1 seconds|westfield_after]], and the improvement has held. Riverside Clinic has the same network problem and is waiting on a quote."]},
+        {"h": "What nurses can do",
+         "ul": [
+           "Use hospital Wi-Fi or a wired workstation where possible. Phone hotspots are the slowest way in.",
+           "Stay on the same type of device during a shift (desktop or tap-in thin client), so the session follows you from room to room.",
+           "Keep reporting slowness. It is the only way we hear about problems inside the EHR."
+         ]}
+      ]
+    },
+    {
+      "id": "cfo",
+      "label": "CFO",
+      "title": "The cost of waiting: this week in dollars",
+      "sections": [
+        {"p": ["Clinicians lost [[about 72 hours|hours_now]] this week to sign-ins slower than the [[30-second|target]] goal. At an assumed loaded cost of [[$85 an hour|cost_per_hour]], that is [[$6,157|dollars_now]] this week, or [[about $320,000 a year|annual_now|~320000]] if it continues: the equivalent of [[2.0 full-time clinicians|fte_now]]."]},
+        {"h": "Where the money goes",
+         "p": ["Estimated time that could be recovered each week, by cause. Causes overlap, so these should not be added together."],
+         "ul": [
+           "Slowly growing sign-in profiles: [[$2,871 a week|drift_dollars]]. The largest item, and a low-cost fix (profile limits and clean-up).",
+           "Sign-in surges at shift change: [[$1,254 a week|shift_dollars]]. The fix needs added server capacity, so it has a hardware cost to weigh.",
+           "[[26 users|bigprofile_users]] with very large profiles: [[$845 a week|bigprofile_dollars]]. A support-desk task.",
+           "One account-name format that loads slowly: [[$690 a week|format_dollars]]. A configuration fix, likely with no spending."
+         ]},
+        {"h": "Proof that fixes pay off",
+         "p": ["Westfield Outpatient's network upgrade in August raised the share of sign-ins within goal from [[27%|westfield_within_before]] to [[45%|westfield_within_after]], and the improvement has held since."]},
+        {"h": "Decision coming to you",
+         "p": ["Riverside Clinic needs the same network upgrade; a quote has been requested. Its slow link costs [[about $499 a week|riverside_dollars]] in lost clinician time, so the quote can be judged against that."]},
+        {"h": "About the assumption",
+         "p": ["The [[$85|cost_per_hour]] hourly cost is a placeholder. Replace it with your actual loaded cost and every dollar figure updates."]}
+      ]
+    },
+    {
+      "id": "cio",
+      "label": "CIO",
+      "title": "Where we stand and what we need from you",
+      "sections": [
+        {"p": ["Our Experience Score is [[66.8|score_now]], a [[D|grade_now]], slightly below the previous four weeks ([[68.0|score_base]]). The typical sign-in rose to [[33.6 seconds|median_now]] from [[32.7|median_base]]. Two new problems this week, plus one slow trend."]},
+        {"h": "Decisions requested",
+         "ol": [
+           "Windows 11 rollout: hold the next wave until the group-policy fix (due [[18 November|win11_due]]) is in. Users already moved now wait [[40.9 seconds|win11_now]], against [[34.6|win10_now]] on Windows 10.",
+           "EHR vendor incident: back the escalation. The vendor's own data shows server response at [[1,216 ms|incident_peak]], [[more than three times normal|incident_ratio|~3.4]], while Citrix was healthy.",
+           "Riverside Clinic network: approve the upgrade when the quote arrives. The same fix worked at Westfield.",
+           "Profile growth: make profile size limits a standard, so the slow drift does not creep back."
+         ]},
+        {"h": "Risks",
+         "p": ["Without vendor performance data, a problem inside the EHR looks like \"Citrix is fine\" to IT and \"the system is slow\" to clinicians. This week shows why the feed matters. [[26 clinicians|struggling]] are struggling, most likely without filing tickets."]},
+        {"h": "Not yet available",
+         "p": ["Position against peer health systems. That depends on anonymized data from other organizations."]}
+      ]
+    },
+    {
+      "id": "it",
+      "label": "IT / Citrix team",
+      "title": "This week's priorities, in order",
+      "sections": [
+        {"p": ["System median logon [[33.6 s|median_now]] (baseline [[32.7 s|median_base]]); P90 [[48.2 s|p90_now]]. Ranked by estimated clinician time recoverable:"]},
+        {"ol": [
+           "Profile drift: profile-load phase up from [[7.5 s|profile_first]] to [[10.9 s|profile_last]] over [[26 weeks|n_weeks]] ([[+0.15 s|drift_slope]] a week). Set size limits and exclusions. About [[34 h/week|drift_hours]].",
+           "Shift-change load: logons at 7–9 AM and 7 PM run [[5.0 s|shift_delta]] slower. Add capacity or pre-launch sessions. About [[15 h/week|shift_hours]].",
+           "[[26 users|bigprofile_users]] with profile loads over [[45 s|large_profile]] on every logon: clean up or reset. About [[10 h/week|bigprofile_hours]].",
+           "Account format 'employee-id': profile load [[4.4 s|format_delta]] slower on the same servers. Check profile path and OU lookup. About [[8 h/week|format_hours]].",
+           "Windows 11 VDI: group-policy phase [[6.3 s|win11_gpo_delta]] slower than Windows 10. Review the image's GPOs. About [[8 h/week|win11_hours]].",
+           "Riverside WAN: [[20 Mbps|riverside_speed]] median; desktop-ready phase [[5.0 s|riverside_delta]] slower. About [[6 h/week|riverside_hours]].",
+           "Workspace app 2203: reconnects take [[12.2 s|client_rc]] against [[6.1 s|client_rc_other]] on current versions. Upgrade [[11,141 endpoints|client_endpoints]]."
+         ]},
+        {"h": "Vendor incident",
+         "p": ["Friday 09:30–11:00: vendor feed peaked at [[1,216 ms|incident_peak]] (typical [[358 ms|incident_typical]]). Citrix logon median [[30.4 s|incident_logon]] against [[29.7 s|incident_logon_usual]] at the same hours. Attach the feed export to the vendor ticket."]},
+        {"h": "Data quality",
+         "p": ["[[60,553 records|excluded_rows]] excluded over [[26 weeks|n_weeks]]: service and test accounts, a duplicated feed from ehr-xa-07, stuck timers and zero-second logons. See Data quality."]}
+      ]
+    },
+    {
+      "id": "clinician",
+      "label": "All clinicians",
+      "title": "Slow sign-ins: what we found and what we are doing",
+      "sections": [
+        {"p": ["Thank you to everyone who told us sign-in was slow. You were right. This week a typical sign-in took [[about 34 seconds|median_now]]; our goal is [[30|target]]."]},
+        {"h": "What we are fixing",
+         "ul": [
+           "Your sign-in profile (the settings that load when you log in) has been slowly getting bigger for months. We are cleaning it up, and you will not lose anything.",
+           "Signing in at shift change is slowest because everyone does it at once. We are adding capacity.",
+           "If you moved to the new Windows 11 desktop, sign-in is a few seconds slower for now. A fix is coming in mid-November.",
+           "On Friday morning the EHR itself was slow for about [[90 minutes|incident_minutes]]. That was a problem on the vendor's side, and we have reported it."
+         ]},
+        {"h": "What helps",
+         "ul": [
+           "Use hospital Wi-Fi or a wired workstation when you can. Phone hotspots are the slowest way in.",
+           "Stay on the same type of device during a shift, so your session follows you.",
+           "Keep telling us. If something feels slow, it probably is."
+         ]}
+      ]
+    }
+  ]
+}
