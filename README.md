@@ -73,4 +73,4 @@ Then open `output/site/index.html`. The full session-level file (~250 MB) is not
 
 I designed the product, the reporting standards, the audiences and the checks, and verified the output. The code was written with **Claude Code** (Anthropic's AI coding assistant) under my direction: an AI-first way of working that took this from idea to working prototype in days.
 
-*[Add a line about your background here.]*
+Former executive director of a federal health-data organization, where I led national reporting programs for 17 years.
